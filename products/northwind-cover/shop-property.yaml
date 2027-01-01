@@ -1,0 +1,28 @@
+product_id: shop-property
+name: Shop Property
+currency: GBP
+fields:
+  sum_insured: {type: integer, min: 10000, max: 5000000}
+  construction: {type: choice, choices: [brick, timber, steel]}
+  sprinklers: {type: boolean}
+rules:
+  - id: large-timber
+    when_all:
+      - {field: construction, op: eq, value: timber}
+      - {field: sum_insured, op: gt, value: 1000000}
+    action: decline
+    reason: Timber buildings above 1m are outside appetite
+rating:
+  base: 400
+  minimum_premium: 250
+  factors:
+    - field: sum_insured
+      bands: [{up_to: 250000, factor: 1.0}, {up_to: 1000000, factor: 2.2}, {up_to: null, factor: 5.0}]
+    - field: construction
+      table: {brick: 1.0, timber: 1.8, steel: 0.9}
+    - field: sprinklers
+      table: {"true": 0.8, "false": 1.0}
+signals:
+  - {code: flood_history, description: The notes mention past flooding or water damage}
+  - {code: unoccupied, description: The notes say the building is empty or unoccupied}
+auto_quote_limit: 3000

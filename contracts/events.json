@@ -1,0 +1,199 @@
+{
+  "submission.decision_requested": {
+    "properties": {
+      "action": {
+        "enum": [
+          "approve",
+          "decline"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "decided_by": {
+        "title": "Decided By",
+        "type": "string"
+      },
+      "reason": {
+        "title": "Reason",
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "reason",
+      "decided_by"
+    ],
+    "title": "DecisionRequested",
+    "type": "object"
+  },
+  "submission.declined": {
+    "$defs": {
+      "Reason": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "rule",
+              "ai",
+              "limit",
+              "system",
+              "human"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "code",
+          "detail"
+        ],
+        "title": "Reason",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "decided_by": {
+        "title": "Decided By",
+        "type": "string"
+      },
+      "reasons": {
+        "items": {
+          "$ref": "#/$defs/Reason"
+        },
+        "title": "Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "reasons",
+      "decided_by"
+    ],
+    "title": "SubmissionDeclined",
+    "type": "object"
+  },
+  "submission.failed": {
+    "properties": {
+      "attempts": {
+        "title": "Attempts",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "attempts"
+    ],
+    "title": "SubmissionFailed",
+    "type": "object"
+  },
+  "submission.quoted": {
+    "properties": {
+      "currency": {
+        "title": "Currency",
+        "type": "string"
+      },
+      "decided_by": {
+        "title": "Decided By",
+        "type": "string"
+      },
+      "premium": {
+        "title": "Premium",
+        "type": "string"
+      }
+    },
+    "required": [
+      "premium",
+      "currency",
+      "decided_by"
+    ],
+    "title": "SubmissionQuoted",
+    "type": "object"
+  },
+  "submission.received": {
+    "properties": {
+      "product_id": {
+        "title": "Product Id",
+        "type": "string"
+      },
+      "product_version": {
+        "title": "Product Version",
+        "type": "integer"
+      },
+      "submitted_by": {
+        "title": "Submitted By",
+        "type": "string"
+      }
+    },
+    "required": [
+      "product_id",
+      "product_version",
+      "submitted_by"
+    ],
+    "title": "SubmissionReceived",
+    "type": "object"
+  },
+  "submission.referred": {
+    "$defs": {
+      "Reason": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "rule",
+              "ai",
+              "limit",
+              "system",
+              "human"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "code",
+          "detail"
+        ],
+        "title": "Reason",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "currency": {
+        "title": "Currency",
+        "type": "string"
+      },
+      "premium": {
+        "title": "Premium",
+        "type": "string"
+      },
+      "reasons": {
+        "items": {
+          "$ref": "#/$defs/Reason"
+        },
+        "title": "Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "premium",
+      "currency",
+      "reasons"
+    ],
+    "title": "SubmissionReferred",
+    "type": "object"
+  }
+}

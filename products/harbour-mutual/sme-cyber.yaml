@@ -1,0 +1,35 @@
+product_id: sme-cyber
+name: SME Cyber
+currency: EUR
+fields:
+  annual_turnover: {type: integer, min: 0, max: 50000000}
+  sector: {type: choice, choices: [retail, professional_services, healthcare, manufacturing]}
+  mfa_enabled: {type: boolean}
+  prior_incidents: {type: integer, min: 0, max: 20}
+rules:
+  - id: too-many-incidents
+    when_all: [{field: prior_incidents, op: gte, value: 4}]
+    action: decline
+    reason: Four or more incidents in three years is outside appetite
+  - id: healthcare-without-mfa
+    when_all:
+      - {field: sector, op: eq, value: healthcare}
+      - {field: mfa_enabled, op: eq, value: false}
+    action: refer
+    reason: Healthcare firm without MFA needs an underwriter
+rating:
+  base: 900
+  minimum_premium: 500
+  factors:
+    - field: annual_turnover
+      bands: [{up_to: 1000000, factor: 1.0}, {up_to: 10000000, factor: 2.4}, {up_to: null, factor: 6.5}]
+    - field: sector
+      table: {retail: 1.1, professional_services: 1.0, healthcare: 1.6, manufacturing: 1.2}
+    - field: mfa_enabled
+      table: {"true": 0.85, "false": 1.5}
+    - field: prior_incidents
+      bands: [{up_to: 0, factor: 1.0}, {up_to: 2, factor: 1.35}, {up_to: null, factor: 1.9}]
+signals:
+  - {code: undisclosed_incident, description: "The notes mention a breach, ransomware or data loss"}
+  - {code: unsupported_systems, description: The notes mention end-of-life or unpatched systems}
+auto_quote_limit: 5000
